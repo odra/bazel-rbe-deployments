@@ -1,0 +1,1 @@
+FROM ghcr.io/buildbarn/bb-storage:20250827T121715Z-fbb7c11

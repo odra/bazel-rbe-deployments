@@ -1,0 +1,10 @@
+#!/bin/bash
+SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+
+podman run --rm --replace -d \
+--name bb-browser \
+--net bb \
+-p 7984:7984 \
+-v $SCRIPT_DIR/../../config:/config:z \
+localhost/bb-browser:latest \
+/config/browser.jsonnet

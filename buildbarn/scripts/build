@@ -1,0 +1,7 @@
+#!/bin/bash
+set -e 
+DIRS=(bb-browser bb-scheduler bb-storage-cdn bb-storage-rpc bb-worker bb-runner)
+
+for dir in ${DIRS[@]}; do
+	podman build -t localhost/${dir}:latest components/${dir}
+done

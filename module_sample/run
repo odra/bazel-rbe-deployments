@@ -1,0 +1,13 @@
+#!/bin/bash
+
+podman run \
+-it \
+--rm \
+--network bb \
+--name bazel \
+--userns keep-id \
+--workdir /build \
+--volume $PWD:/workspace:Z \
+--tmpfs /build \
+localhost/bazel:8.3.0 \
+/bin/bash

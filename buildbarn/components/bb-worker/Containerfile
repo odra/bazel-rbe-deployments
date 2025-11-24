@@ -1,0 +1,1 @@
+FROM ghcr.io/buildbarn/bb-worker:20250820T081613Z-efef252

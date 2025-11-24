@@ -1,0 +1,34 @@
+#!/bin/bash
+set -e
+
+component::watch_status() {
+	local name="${1}"
+	local expected_status="${2}"
+	local retries=5
+	
+	for ((i=0; i<=retries; i++)) do
+		local status="$(podman inspect --format '{{.State.Status}}' ${name})"
+
+		if [ "${status}" == "${expected_status}" ]; then
+			return 0
+		fi
+
+		sleep 5
+	done
+
+	echo "--- Failed to start ${bb_component} ---" >&2
+
+	return 1
+}
+
+podman create network ${BB_NETWORK:-bb}
+
+BB_COMPONENTS=(bb-browser bb-scheduler bb-storage-cdn bb-storage-rpc bb-worker bb-runner)
+for bb_component in ${BB_COMPONENTS[@]}; do
+	echo "--- Starting ${bb_component} ---"
+	
+	(exec components/${bb_component}/run)
+	component::watch_status "${bb_component}" "running"
+	
+	echo "--- Done ---"
+done

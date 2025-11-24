@@ -1,0 +1,11 @@
+#!/bin/bash
+SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+
+podman run --rm --replace -d \
+--security-opt label=disable \
+--name bb-worker \
+--network bb \
+-v $SCRIPT_DIR/../../config:/config:z \
+-v $SCRIPT_DIR/../../volumes/worker:/worker:z \
+localhost/bb-worker:latest \
+/config/worker-cs10.jsonnet

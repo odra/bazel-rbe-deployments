@@ -1,0 +1,9 @@
+.bash_history
+.bazelrc
+.bazelversion
+.cache
+bazel-bin
+bazel-out
+bazel-testlogs
+bazel-workspace
+exec.json

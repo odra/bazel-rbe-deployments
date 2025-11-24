@@ -1,0 +1,7 @@
+#!/bin/bash
+set -e 
+
+mkdir -p volumes/bb
+mkdir -p volumes/storage-ac/persistent_state
+mkdir -p volumes/storage-cas/persistent_state
+mkdir -p volumes/worker/{build,cache}  

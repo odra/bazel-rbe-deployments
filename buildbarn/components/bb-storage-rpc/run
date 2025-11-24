@@ -1,0 +1,10 @@
+#!/bin/bash
+SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+
+podman run --rm -d --replace \
+--name bb-storage-rpc \
+--net bb \
+-p 8980:8980 \
+-v $SCRIPT_DIR/../../config:/config:z \
+localhost/bb-storage-rpc:latest \
+/config/frontend.jsonnet

@@ -1,0 +1,10 @@
+FROM ghcr.io/buildbarn/bb-runner-installer:20251111T123721Z-a750e60 AS BB_RUNNER_FETCHER
+
+FROM quay.io/centos/centos:stream10
+
+RUN dnf install -y gcc gcc-c++ make
+
+COPY --from=BB_RUNNER_FETCHER /tini /usr/local/bin/bb_tini
+COPY --from=BB_RUNNER_FETCHER /bb_runner /usr/local/bin/bb_runner
+
+ENTRYPOINT ["/usr/local/bin/bb_runner"]

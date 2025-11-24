@@ -1,0 +1,10 @@
+#!/bin/bash
+
+BB_COMPONENTS=(bb-browser bb-scheduler bb-storage-cdn bb-storage-rpc bb-worker bb-runner)
+for bb_component in ${BB_COMPONENTS[@]}; do
+	echo "--- Killing ${bb_component} ---"
+
+	podman rm -f ${bb_component}
+		
+	echo "--- Done ---"
+done

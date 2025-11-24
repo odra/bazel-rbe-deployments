@@ -1,0 +1,14 @@
+#!/bin/bash
+SCRIPT_DIR=$( cd -- "$( dirname -- "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )
+
+podman run --rm -d --replace \
+--name bb-scheduler \
+--network bb \
+-p 8982:8982 \
+-p 8983:8983 \
+-p 8984:8984 \
+-p 7982:7982 \
+-v $SCRIPT_DIR/../../config:/config:z \
+localhost/bb-scheduler:latest \
+/config/scheduler.jsonnet
+
